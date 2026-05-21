@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Darslar - 1-oy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --green: #4ade80;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --text: #e6edf3;
+  --muted: #8b949e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* TOP NAV */
+.topnav {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topnav-title { font-size: 16px; font-weight: 800; color: var(--green); }
+.topnav-sub { font-size: 12px; color: var(--muted); }
+.progress-mini { margin-left: auto; text-align: right; }
+.progress-mini span { font-size: 13px; font-weight: 700; color: var(--purple); }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a1f2e 100%);
+  padding: 30px 20px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 { font-size: 26px; font-weight: 900; color: var(--green); margin-bottom: 6px; }
+.hero p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.overall-bar-wrap {
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+}
+.bar-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+.bar-bg { background: rgba(255,255,255,0.08); border-radius: 99px; height: 8px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); border-radius: 99px; transition: width 0.6s ease; }
+
+/* WEEK TABS */
+.week-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px 0; scrollbar-width: none; }
+.week-tabs::-webkit-scrollbar { display: none; }
+.week-tab {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.week-tab.active { background: var(--green); color: #000; border-color: var(--green); }
+
+/* LESSON LIST */
+.lessons { padding: 16px 20px 40px; }
+.week-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.week-topic { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+.lesson-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.lesson-card.done { border-color: var(--green); }
+.lesson-card.locked { opacity: 0.5; }
+
+.lesson-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  cursor: pointer;
+}
+.lesson-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.06);
+  border: 2px solid var(--border);
+  transition: all 0.2s;
+}
+.lesson-card.done .lesson-num { background: var(--green); border-color: var(--green); color: #000; }
+.lesson-info { flex: 1; }
+.lesson-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.lesson-desc { font-size: 12px; color: var(--muted); }
+.lesson-arrow { color: var(--muted); font-size: 16px; transition: transform 0.2s; }
+.lesson-arrow.open { transform: rotate(180deg); }
+
+/* LESSON BODY */
+.lesson-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+.lesson-body.open { display: block; }
+
+.section { margin-top: 16px; }
+.section-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* THEORY */
+.theory-box {
+  background: rgba(167,139,250,0.08);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.theory-box strong { color: var(--purple); }
+
+/* ALPHABET TABLE */
+.alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.alpha-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.alpha-card:active { background: rgba(96,165,250,0.2); transform: scale(0.95); }
+.alpha-big { font-size: 18px; font-weight: 800; color: var(--blue); display: block; }
+.alpha-sound { font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+/* EXAMPLES */
+.example-list { display: flex; flex-direction: column; gap: 8px; }
+.example-item {
+  background: rgba(96,165,250,0.08);
+  border: 1px solid rgba(96,165,250,0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ex-uz { font-size: 13px; color: var(--muted); }
+.ex-en { font-size: 15px; font-weight: 700; color: var(--blue); font-family: 'JetBrains Mono', monospace; }
+
+/* EXERCISES */
+.exercise-box {
+  background: rgba(251,191,36,0.06);
+  border: 1px solid rgba(251,191,36,0.2);
+  border-radius: 12px;
+  padding: 14px;
+}
+.exercise-q { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.option-btn:hover { background: rgba(255,255,255,0.08); }
+.option-btn.correct { background: rgba(74,222,128,0.15); border-color: var(--green); color: var(--green); }
+.option-btn.wrong { background: rgba(248,113,113,0.15); border-color: var(--red); color: var(--red); }
+.feedback { margin-top: 10px; font-size: 13px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; display: none; }
+.feedback.show { display: block; }
+.feedback.ok { background: rgba(74,222,128,0.1); color: var(--green); }
+.feedback.no { background: rgba(248,113,113,0.1); color: var(--red); }
+
+/* DONE BTN */
+.done-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--green);
+  color: #000;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+}
+.done-btn:active { transform: scale(0.97); }
+.done-btn.completed { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid var(--green); }
+
+/* CLAUDE BTN */
+.claude-share {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 20px rgba(167,139,250,0.4);
+  z-index: 200;
+  transition: all 0.2s;
+}
+.claude-share:active { transform: scale(0.95); }
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 300;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px;
+  width: 100%;
+  max-width: 500px;
+}
+.modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--purple); }
+.modal p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.copy-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.6;
+  color: var(--green);
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+}
+.copy-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: var(--purple);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  margin-bottom: 8px;
+}
+.close-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div>
+    <div class="topnav-title">📚 IELTS Darslar</div>
+    <div class="topnav-sub">1-oy: Asos</div>
+  </div>
+  <div class="progress-mini">
+    <span id="navProgress">0/20</span>
+    <div style="font-size:11px;color:var(--muted)">kun</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>1-OY: Asos</h1>
+  <p>Ingliz tilining poydevori — alfavitdan boshlaymiz!</p>
+  <div class="overall-bar-wrap">
+    <div class="bar-row">
+      <span style="color:var(--muted);font-size:13px">Umumiy progress</span>
+      <span style="color:var(--green);font-weight:800;font-size:13px" id="pctText">0%</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="mainBar" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- WEEK TABS -->
+<div class="week-tabs">
+  <button class="week-tab active" onclick="showWeek(1,this)">1-hafta</button>
+  <button class="week-tab" onclick="showWeek(2,this)">2-hafta</button>
+  <button class="week-tab" onclick="showWeek(3,this)">3-hafta</button>
+  <button class="week-tab" onclick="showWeek(4,this)">4-hafta</button>
+</div>
+
+<!-- =================== WEEK 1 =================== -->
+<div class="lessons" id="week1">
+  <div class="week-title">1-hafta</div>
+  <div class="week-topic">📌 Mavzu: Alfavit va talaffuz</div>
+
+  <!-- DAY 1 -->
+  <div class="lesson-card" id="card-1-1">
+    <div class="lesson-header" onclick="toggleLesson('1-1')">
+      <div class="lesson-num" id="num-1-1">1</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Ingliz alfaviti (A–M)</div>
+        <div class="lesson-desc">26 ta harfning yarmi — A dan M gacha</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-1-1">▼</span>
+    </div>
+    <div class="lesson-body" id="body-1-1">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          Ingliz tilida <strong>26 ta harf</strong> bor. Bugun A dan M gacha <strong>13 ta harf</strong> o'rganamiz.<br><br>
+          Har bir harfning <strong>nomi</strong> (aytilishi) va <strong>tovushi</strong> (so'zdagi ovozi) bor. Masalan:<br>
+          • <strong>A</strong> — nomi: "ey", tovushi: "æ" (apple — olma)<br>
+          • <strong>B</strong> — nomi: "bi", tovushi: "b" (ball — top)<br>
+          • <strong>C</strong> — nomi: "si", tovushi: "k" yoki "s"
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🔤 Harflar</div>
+        <div class="alpha-grid">
+          <div class="alpha-card"><span class="alpha-big">A</span><span class="alpha-sound">ey</span></div>
+          <div class="alpha-card"><span class="alpha-big">B</span><span class="alpha-sound">bi</span></div>
+          <div class="alpha-card"><span class="alpha-big">C</span><span class="alpha-sound">si</span></div>
+          <div class="alpha-card"><span class="alpha-big">D</span><span class="alpha-sound">di</span></div>
+          <div class="alpha-card"><span class="alpha-big">E</span><span class="alpha-sound">i</span></div>
+          <div class="alpha-card"><span class="alpha-big">F</span><span class="alpha-sound">ef</span></div>
+          <div class="alpha-card"><span class="alpha-big">G</span><span class="alpha-sound">ji</span></div>
+          <div class="alpha-card"><span class="alpha-big">H</span><span class="alpha-sound">eych</span></div>
+          <div class="alpha-card"><span class="alpha-big">I</span><span class="alpha-sound">ay</span></div>
+          <div class="alpha-card"><span class="alpha-big">J</span><span class="alpha-sound">jey</span></div>
+          <div class="alpha-card"><span class="alpha-big">K</span><span class="alpha-sound">key</span></div>
+          <div class="alpha-card"><span class="alpha-big">L</span><span class="alpha-sound">el</span></div>
+          <div class="alpha-card"><span class="alpha-big">M</span><span class="alpha-sound">em</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 Misollar</div>
+        <div class="example-list">
+          <div class="example-item"><span class="ex-uz">Olma</span><span class="ex-en">Apple (A)</span></div>
+          <div class="example-item"><span class="ex-uz">Kitob</span><span class="ex-en">Book (B)</span></div>
+          <div class="example-item"><span class="ex-uz">Mushuk</span><span class="ex-en">Cat (C)</span></div>
+          <div class="example-item"><span class="ex-uz">It</span><span class="ex-en">Dog (D)</span></div>
+          <div class="example-item"><span class="ex-uz">Fil</span><span class="ex-en">Elephant (E)</span></div>
+          <div class="example-item"><span class="ex-uz">Baliq</span><span class="ex-en">Fish (F)</span></div>
+          <div class="example-item"><span class="ex-uz">Oy</span><span class="ex-en">Moon (M)</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">1-savol: "Kitob" inglizcha qanday?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q1')">Apple</button>
+            <button class="option-btn" onclick="check(this,'correct','q1')">Book</button>
+            <button class="option-btn" onclick="check(this,'wrong','q1')">Cat</button>
+          </div>
+          <div class="feedback" id="fb-q1"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">2-savol: Qaysi harf "ji" deb o'qiladi?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q2')">H</button>
+            <button class="option-btn" onclick="check(this,'wrong','q2')">F</button>
+            <button class="option-btn" onclick="check(this,'correct','q2')">G</button>
+          </div>
+          <div class="feedback" id="fb-q2"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">3-savol: "Elephant" qaysi harf bilan boshlanadi?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'correct','q3')">E</button>
+            <button class="option-btn" onclick="check(this,'wrong','q3')">A</button>
+            <button class="option-btn" onclick="check(this,'wrong','q3')">I</button>
+          </div>
+          <div class="feedback" id="fb-q3"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-1-1" onclick="markDone('1-1')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="lesson-card" id="card-1-2">
+    <div class="lesson-header" onclick="toggleLesson('1-2')">
+      <div class="lesson-num" id="num-1-2">2</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Ingliz alfaviti (N–Z)</div>
+        <div class="lesson-desc">Alfavitning ikkinchi yarmi — N dan Z gacha</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-1-2">▼</span>
+    </div>
+    <div class="lesson-body" id="body-1-2">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          Bugun alfavitning ikkinchi qismini o'rganamiz: <strong>N dan Z gacha 13 ta harf</strong>.<br><br>
+          Qiyin harflar:<br>
+          • <strong>Q</strong> — "kyu" (Queue — navbat)<br>
+          • <strong>W</strong> — "dablyu" (Water — suv)<br>
+          • <strong>X</strong> — "eks" (X-ray — rentgen)<br>
+          • <strong>Y</strong> — "way" (Yes — ha)<br>
+          • <strong>Z</strong> — "zed" (Zebra — zebra)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🔤 Harflar</div>
+        <div class="alpha-grid">
+          <div class="alpha-card"><span class="alpha-big">N</span><span class="alpha-sound">en</span></div>
+          <div class="alpha-card"><span class="alpha-big">O</span><span class="alpha-sound">ou</span></div>
+          <div class="alpha-card"><span class="alpha-big">P</span><span class="alpha-sound">pi</span></div>
+          <div class="alpha-card"><span class="alpha-big">Q</span><span class="alpha-sound">kyu</span></div>
+          <div class="alpha-card"><span class="alpha-big">R</span><span class="alpha-sound">ar</span></div>
+          <div class="alpha-card"><span class="alpha-big">S</span><span class="alpha-sound">es</span></div>
+          <div class="alpha-card"><span class="alpha-big">T</span><span class="alpha-sound">ti</span></div>
+          <div class="alpha-card"><span class="alpha-big">U</span><span class="alpha-sound">yu</span></div>
+          <div class="alpha-card"><span class="alpha-big">V</span><span class="alpha-sound">vi</span></div>
+          <div class="alpha-card"><span class="alpha-big">W</span><span class="alpha-sound">dablyu</span></div>
+          <div class="alpha-card"><span class="alpha-big">X</span><span class="alpha-sound">eks</span></div>
+          <div class="alpha-card"><span class="alpha-big">Y</span><span class="alpha-sound">way</span></div>
+          <div class="alpha-card"><span class="alpha-big">Z</span><span class="alpha-sound">zed</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 Misollar</div>
+        <div class="example-list">
+          <div class="example-item"><span class="ex-uz">Tun</span><span class="ex-en">Night (N)</span></div>
+          <div class="example-item"><span class="ex-uz">Apelsin</span><span class="ex-en">Orange (O)</span></div>
+          <div class="example-item"><span class="ex-uz">Qaalam</span><span class="ex-en">Pen (P)</span></div>
+          <div class="example-item"><span class="ex-uz">Quyosh</span><span class="ex-en">Sun (S)</span></div>
+          <div class="example-item"><span class="ex-uz">Daraxt</span><span class="ex-en">Tree (T)</span></div>
+          <div class="example-item"><span class="ex-uz">Suv</span><span class="ex-en">Water (W)</span></div>
+          <div class="example-item"><span class="ex-uz">Zebra</span><span class="ex-en">Zebra (Z)</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">1-savol: "W" harfi qanday o'qiladi?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q4')">Vi</button>
+            <button class="option-btn" onclick="check(this,'correct','q4')">Dablyu</button>
+            <button class="option-btn" onclick="check(this,'wrong','q4')">Zed</button>
+          </div>
+          <div class="feedback" id="fb-q4"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">2-savol: "Zebra" qaysi harf bilan boshlanadi?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q5')">S</button>
+            <button class="option-btn" onclick="check(this,'wrong','q5')">X</button>
+            <button class="option-btn" onclick="check(this,'correct','q5')">Z</button>
+          </div>
+          <div class="feedback" id="fb-q5"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-1-2" onclick="markDone('1-2')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="lesson-card" id="card-1-3">
+    <div class="lesson-header" onclick="toggleLesson('1-3')">
+      <div class="lesson-num" id="num-1-3">3</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Unli tovushlar</div>
+        <div class="lesson-desc">a, e, i, o, u — ingliz tilining asosi</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-1-3">▼</span>
+    </div>
+    <div class="lesson-body" id="body-1-3">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          Ingliz tilida <strong>5 ta unli harf</strong> bor: <strong>A, E, I, O, U</strong><br><br>
+          Bu harflar turli so'zlarda <strong>turlicha o'qiladi</strong>:<br><br>
+          • <strong>A</strong>: cat [kæt] — mushuk | cake [keyk] — tort<br>
+          • <strong>E</strong>: bed [bed] — karavot | me [mi] — men<br>
+          • <strong>I</strong>: big [bɪg] — katta | like [layk] — yoqtirmoq<br>
+          • <strong>O</strong>: hot [hɒt] — issiq | go [gou] — bormoq<br>
+          • <strong>U</strong>: cup [kʌp] — piyola | use [yuz] — ishlatmoq
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 Misollar</div>
+        <div class="example-list">
+          <div class="example-item"><span class="ex-uz">Mushuk</span><span class="ex-en">cat [kæt]</span></div>
+          <div class="example-item"><span class="ex-uz">Karavot</span><span class="ex-en">bed [bed]</span></div>
+          <div class="example-item"><span class="ex-uz">Katta</span><span class="ex-en">big [bɪg]</span></div>
+          <div class="example-item"><span class="ex-uz">Issiq</span><span class="ex-en">hot [hɒt]</span></div>
+          <div class="example-item"><span class="ex-uz">Piyola</span><span class="ex-en">cup [kʌp]</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">Ingliz tilida nechta unli harf bor?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q6')">3 ta</button>
+            <button class="option-btn" onclick="check(this,'correct','q6')">5 ta</button>
+            <button class="option-btn" onclick="check(this,'wrong','q6')">7 ta</button>
+          </div>
+          <div class="feedback" id="fb-q6"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">"Cat" so'zida qaysi unli tovush bor?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'correct','q7')">A</button>
+            <button class="option-btn" onclick="check(this,'wrong','q7')">E</button>
+            <button class="option-btn" onclick="check(this,'wrong','q7')">O</button>
+          </div>
+          <div class="feedback" id="fb-q7"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-1-3" onclick="markDone('1-3')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="lesson-card" id="card-1-4">
+    <div class="lesson-header" onclick="toggleLesson('1-4')">
+      <div class="lesson-num" id="num-1-4">4</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Undosh tovushlar</div>
+        <div class="lesson-desc">Qiyin undoshlarni o'rganamiz</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-1-4">▼</span>
+    </div>
+    <div class="lesson-body" id="body-1-4">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          Inglizcha <strong>qiyin undoshlar</strong>:<br><br>
+          • <strong>TH</strong> — til tishlar orasida: <em>the, this, that, think</em><br>
+          • <strong>SH</strong> — "sh" tovushi: <em>she, shop, fish</em><br>
+          • <strong>CH</strong> — "ch" tovushi: <em>chair, church, cheese</em><br>
+          • <strong>WH</strong> — "v" yoki "h" tovushi: <em>what, where, who</em><br>
+          • <strong>PH</strong> — "f" tovushi: <em>phone, photo, phrase</em>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 Misollar</div>
+        <div class="example-list">
+          <div class="example-item"><span class="ex-uz">U (ayol)</span><span class="ex-en">She [ʃi]</span></div>
+          <div class="example-item"><span class="ex-uz">Stul</span><span class="ex-en">Chair [tʃeər]</span></div>
+          <div class="example-item"><span class="ex-uz">Telefon</span><span class="ex-en">Phone [foun]</span></div>
+          <div class="example-item"><span class="ex-uz">Bu</span><span class="ex-en">This [ðɪs]</span></div>
+          <div class="example-item"><span class="ex-uz">Do'kon</span><span class="ex-en">Shop [ʃɒp]</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">"Phone" so'zi qanday o'qiladi?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q8')">Pone</button>
+            <button class="option-btn" onclick="check(this,'correct','q8')">Fon</button>
+            <button class="option-btn" onclick="check(this,'wrong','q8')">Xon</button>
+          </div>
+          <div class="feedback" id="fb-q8"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">"TH" harflari birikmasini qanday talaffuz qilamiz?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q9')">T va H alohida</button>
+            <button class="option-btn" onclick="check(this,'correct','q9')">Til tishlar orasida</button>
+            <button class="option-btn" onclick="check(this,'wrong','q9')">"F" tovushi</button>
+          </div>
+          <div class="feedback" id="fb-q9"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-1-4" onclick="markDone('1-4')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="lesson-card" id="card-1-5">
+    <div class="lesson-header" onclick="toggleLesson('1-5')">
+      <div class="lesson-num" id="num-1-5">5</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Birinchi 20 ta so'z</div>
+        <div class="lesson-desc">Eng zarur so'zlar — bugun yod olasiz!</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-1-5">▼</span>
+    </div>
+    <div class="lesson-body" id="body-1-5">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          Bu <strong>20 ta so'z</strong> — ingliz tilida eng ko'p ishlatiladigan so'zlar. Bularni yod olsangiz, oddiy suhbatni boshlashingiz mumkin!
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 So'zlar ro'yxati</div>
+        <div class="example-list">
+          <div class="example-item"><span class="ex-uz">Salom</span><span class="ex-en">Hello</span></div>
+          <div class="example-item"><span class="ex-uz">Ha</span><span class="ex-en">Yes</span></div>
+          <div class="example-item"><span class="ex-uz">Yo'q</span><span class="ex-en">No</span></div>
+          <div class="example-item"><span class="ex-uz">Rahmat</span><span class="ex-en">Thank you</span></div>
+          <div class="example-item"><span class="ex-uz">Iltimos</span><span class="ex-en">Please</span></div>
+          <div class="example-item"><span class="ex-uz">Kechirasiz</span><span class="ex-en">Sorry</span></div>
+          <div class="example-item"><span class="ex-uz">Xayr</span><span class="ex-en">Goodbye</span></div>
+          <div class="example-item"><span class="ex-uz">Men</span><span class="ex-en">I</span></div>
+          <div class="example-item"><span class="ex-uz">Sen/Siz</span><span class="ex-en">You</span></div>
+          <div class="example-item"><span class="ex-uz">U (erkak)</span><span class="ex-en">He</span></div>
+          <div class="example-item"><span class="ex-uz">U (ayol)</span><span class="ex-en">She</span></div>
+          <div class="example-item"><span class="ex-uz">Biz</span><span class="ex-en">We</span></div>
+          <div class="example-item"><span class="ex-uz">Ular</span><span class="ex-en">They</span></div>
+          <div class="example-item"><span class="ex-uz">Bu</span><span class="ex-en">This</span></div>
+          <div class="example-item"><span class="ex-uz">U (narsa)</span><span class="ex-en">That</span></div>
+          <div class="example-item"><span class="ex-uz">Yaxshi</span><span class="ex-en">Good</span></div>
+          <div class="example-item"><span class="ex-uz">Yomon</span><span class="ex-en">Bad</span></div>
+          <div class="example-item"><span class="ex-uz">Ha/To'g'ri</span><span class="ex-en">Right / OK</span></div>
+          <div class="example-item"><span class="ex-uz">Nima?</span><span class="ex-en">What?</span></div>
+          <div class="example-item"><span class="ex-uz">Qayerda?</span><span class="ex-en">Where?</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">"Rahmat" inglizcha qanday?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q10')">Please</button>
+            <button class="option-btn" onclick="check(this,'correct','q10')">Thank you</button>
+            <button class="option-btn" onclick="check(this,'wrong','q10')">Sorry</button>
+          </div>
+          <div class="feedback" id="fb-q10"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">"She" — bu kim?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q11')">U (erkak)</span></button>
+            <button class="option-btn" onclick="check(this,'correct','q11')">U (ayol)</button>
+            <button class="option-btn" onclick="check(this,'wrong','q11')">Biz</button>
+          </div>
+          <div class="feedback" id="fb-q11"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">"Where?" — bu qanday savol?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q12')">Nima?</button>
+            <button class="option-btn" onclick="check(this,'wrong','q12')">Kim?</button>
+            <button class="option-btn" onclick="check(this,'correct','q12')">Qayerda?</button>
+          </div>
+          <div class="feedback" id="fb-q12"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-1-5" onclick="markDone('1-5')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK 2 -->
+<div class="lessons" id="week2" style="display:none">
+  <div class="week-title">2-hafta</div>
+  <div class="week-topic">📌 Mavzu: Salomlashish va o'zini tanishtirish</div>
+
+  <div class="lesson-card" id="card-2-1">
+    <div class="lesson-header" onclick="toggleLesson('2-1')">
+      <div class="lesson-num" id="num-2-1">6</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Salomlashish iboralari</div>
+        <div class="lesson-desc">Hello, Hi, Good morning...</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-2-1">▼</span>
+    </div>
+    <div class="lesson-body" id="body-2-1">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          Inglizda salomlashish <strong>vaqtga qarab</strong> o'zgaradi:<br><br>
+          • <strong>Good morning</strong> — Ertalab (06:00–12:00)<br>
+          • <strong>Good afternoon</strong> — Tushdan keyin (12:00–18:00)<br>
+          • <strong>Good evening</strong> — Kechqurun (18:00–22:00)<br>
+          • <strong>Good night</strong> — Xayrlashayotganda (kechasi)<br><br>
+          <strong>Oddiy salomlashish:</strong><br>
+          • <strong>Hello / Hi</strong> — Salom (har qachon)<br>
+          • <strong>How are you?</strong> — Qandaysiz?<br>
+          • <strong>I'm fine, thank you</strong> — Yaxshi, rahmat
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 Suhbat namunasi</div>
+        <div class="theory-box" style="background:rgba(74,222,128,0.06);border-color:rgba(74,222,128,0.2)">
+          — <strong>Hello! How are you?</strong><br>
+          &nbsp;&nbsp;(Salom! Qandaysiz?)<br><br>
+          — <strong>I'm fine, thank you! And you?</strong><br>
+          &nbsp;&nbsp;(Yaxshiman, rahmat! Siz-chi?)<br><br>
+          — <strong>I'm good too. Nice to meet you!</strong><br>
+          &nbsp;&nbsp;(Men ham yaxshi. Tanishganimdan xursandman!)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">Ertalab qanday salomlashamiz?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q13')">Good evening</button>
+            <button class="option-btn" onclick="check(this,'correct','q13')">Good morning</button>
+            <button class="option-btn" onclick="check(this,'wrong','q13')">Good night</button>
+          </div>
+          <div class="feedback" id="fb-q13"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">"How are you?" — bu nima degani?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q14')">Ismingiz nima?</button>
+            <button class="option-btn" onclick="check(this,'correct','q14')">Qandaysiz?</button>
+            <button class="option-btn" onclick="check(this,'wrong','q14')">Qaerdansiz?</button>
+          </div>
+          <div class="feedback" id="fb-q14"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-2-1" onclick="markDone('2-1')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <div class="lesson-card" id="card-2-2">
+    <div class="lesson-header" onclick="toggleLesson('2-2')">
+      <div class="lesson-num" id="num-2-2">7</div>
+      <div class="lesson-info">
+        <div class="lesson-name">O'zini tanishtirish</div>
+        <div class="lesson-desc">My name is... I am from...</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-2-2">▼</span>
+    </div>
+    <div class="lesson-body" id="body-2-2">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          O'zingizni tanishtirish uchun bu iboralarni yod oling:<br><br>
+          • <strong>My name is ___</strong> — Mening ismim ___<br>
+          • <strong>I am from ___</strong> — Men ___ danman<br>
+          • <strong>I am ___ years old</strong> — Menda ___ yosh<br>
+          • <strong>I live in ___</strong> — Men ___ da yashayman<br>
+          • <strong>I am a student</strong> — Men talabaman<br>
+          • <strong>Nice to meet you!</strong> — Tanishganimdan xursandman!
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💬 Namuna</div>
+        <div class="theory-box" style="background:rgba(74,222,128,0.06);border-color:rgba(74,222,128,0.2)">
+          <strong>My name is Shaha.</strong><br>
+          (Mening ismim Shaha.)<br><br>
+          <strong>I am from Uzbekistan.</strong><br>
+          (Men O'zbekistondan.)<br><br>
+          <strong>I am 20 years old.</strong><br>
+          (Menda 20 yosh.)<br><br>
+          <strong>I am a student.</strong><br>
+          (Men talabaman.)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">"My name is Shaha" — bu nima degani?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q15')">Men Shaha danman</button>
+            <button class="option-btn" onclick="check(this,'correct','q15')">Mening ismim Shaha</button>
+            <button class="option-btn" onclick="check(this,'wrong','q15')">Men Shaha ni yoqtiraman</button>
+          </div>
+          <div class="feedback" id="fb-q15"></div>
+        </div>
+        <br>
+        <div class="exercise-box">
+          <div class="exercise-q">"I am from Uzbekistan" — to'g'ri tarjima?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q16')">Men O'zbekistonni yaxshi ko'raman</button>
+            <button class="option-btn" onclick="check(this,'correct','q16')">Men O'zbekistondan</button>
+            <button class="option-btn" onclick="check(this,'wrong','q16')">Men O'zbekistonda yashayman</button>
+          </div>
+          <div class="feedback" id="fb-q16"></div>
+        </div>
+      </div>
+
+      <button class="done-btn" id="done-2-2" onclick="markDone('2-2')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <!-- Placeholder for days 3-5 of week 2 -->
+  <div class="lesson-card" id="card-2-3">
+    <div class="lesson-header" onclick="toggleLesson('2-3')">
+      <div class="lesson-num" id="num-2-3">8</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Raqamlar 1–20</div>
+        <div class="lesson-desc">One, two, three...</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-2-3">▼</span>
+    </div>
+    <div class="lesson-body" id="body-2-3">
+      <div class="section">
+        <div class="section-title">💬 Raqamlar</div>
+        <div class="example-list">
+          <div class="example-item"><span class="ex-uz">1</span><span class="ex-en">One</span></div>
+          <div class="example-item"><span class="ex-uz">2</span><span class="ex-en">Two</span></div>
+          <div class="example-item"><span class="ex-uz">3</span><span class="ex-en">Three</span></div>
+          <div class="example-item"><span class="ex-uz">4</span><span class="ex-en">Four</span></div>
+          <div class="example-item"><span class="ex-uz">5</span><span class="ex-en">Five</span></div>
+          <div class="example-item"><span class="ex-uz">6</span><span class="ex-en">Six</span></div>
+          <div class="example-item"><span class="ex-uz">7</span><span class="ex-en">Seven</span></div>
+          <div class="example-item"><span class="ex-uz">8</span><span class="ex-en">Eight</span></div>
+          <div class="example-item"><span class="ex-uz">9</span><span class="ex-en">Nine</span></div>
+          <div class="example-item"><span class="ex-uz">10</span><span class="ex-en">Ten</span></div>
+          <div class="example-item"><span class="ex-uz">11</span><span class="ex-en">Eleven</span></div>
+          <div class="example-item"><span class="ex-uz">12</span><span class="ex-en">Twelve</span></div>
+          <div class="example-item"><span class="ex-uz">13</span><span class="ex-en">Thirteen</span></div>
+          <div class="example-item"><span class="ex-uz">14</span><span class="ex-en">Fourteen</span></div>
+          <div class="example-item"><span class="ex-uz">15</span><span class="ex-en">Fifteen</span></div>
+          <div class="example-item"><span class="ex-uz">16</span><span class="ex-en">Sixteen</span></div>
+          <div class="example-item"><span class="ex-uz">17</span><span class="ex-en">Seventeen</span></div>
+          <div class="example-item"><span class="ex-uz">18</span><span class="ex-en">Eighteen</span></div>
+          <div class="example-item"><span class="ex-uz">19</span><span class="ex-en">Nineteen</span></div>
+          <div class="example-item"><span class="ex-uz">20</span><span class="ex-en">Twenty</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">"Fifteen" — bu necha?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q17')">13</button>
+            <button class="option-btn" onclick="check(this,'wrong','q17')">14</button>
+            <button class="option-btn" onclick="check(this,'correct','q17')">15</button>
+          </div>
+          <div class="feedback" id="fb-q17"></div>
+        </div>
+      </div>
+      <button class="done-btn" id="done-2-3" onclick="markDone('2-3')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <div class="lesson-card" id="card-2-4">
+    <div class="lesson-header" onclick="toggleLesson('2-4')">
+      <div class="lesson-num" id="num-2-4">9</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Raqamlar 21–100</div>
+        <div class="lesson-desc">Twenty-one, thirty, hundred...</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-2-4">▼</span>
+    </div>
+    <div class="lesson-body" id="body-2-4">
+      <div class="section">
+        <div class="section-title">📖 Nazariya</div>
+        <div class="theory-box">
+          <strong>O'nliklar:</strong><br>
+          20 = Twenty | 30 = Thirty | 40 = Forty<br>
+          50 = Fifty | 60 = Sixty | 70 = Seventy<br>
+          80 = Eighty | 90 = Ninety | 100 = One hundred<br><br>
+          <strong>Qo'shma raqamlar:</strong><br>
+          21 = Twenty-one<br>
+          35 = Thirty-five<br>
+          99 = Ninety-nine
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">✏️ Mashq</div>
+        <div class="exercise-box">
+          <div class="exercise-q">"Forty-five" — bu necha?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q18')">54</button>
+            <button class="option-btn" onclick="check(this,'correct','q18')">45</button>
+            <button class="option-btn" onclick="check(this,'wrong','q18')">40</button>
+          </div>
+          <div class="feedback" id="fb-q18"></div>
+        </div>
+      </div>
+      <button class="done-btn" id="done-2-4" onclick="markDone('2-4')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+
+  <div class="lesson-card" id="card-2-5">
+    <div class="lesson-header" onclick="toggleLesson('2-5')">
+      <div class="lesson-num" id="num-2-5">10</div>
+      <div class="lesson-info">
+        <div class="lesson-name">Repetitsiya + amaliyot</div>
+        <div class="lesson-desc">Hamma o'rganilganlarni qaytarish</div>
+      </div>
+      <span class="lesson-arrow" id="arrow-2-5">▼</span>
+    </div>
+    <div class="lesson-body" id="body-2-5">
+      <div class="section">
+        <div class="section-title">📖 Takrorlash</div>
+        <div class="theory-box">
+          Bu hafta o'rgandingiz:<br><br>
+          ✅ Salomlashish iboralari<br>
+          ✅ O'zini tanishtirish<br>
+          ✅ Raqamlar 1–100<br><br>
+          Bugungi vazifa: <strong>O'zingizni inglizcha tanishtiring!</strong><br>
+          Quyidagi narsalarni aytib bering:<br>
+          • Ismingiz<br>
+          • Yoshingiz<br>
+          • Qayerdansiz<br>
+          • Nima qilasiz (talaba/ishchi)
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">✏️ Yakuniy test</div>
+        <div class="exercise-box">
+          <div class="exercise-q">"I am 25 years old" — nima degani?</div>
+          <div class="options">
+            <button class="option-btn" onclick="check(this,'wrong','q19')">Men 25 ta tilni bilaman</button>
+            <button class="option-btn" onclick="check(this,'correct','q19')">Menda 25 yosh</button>
+            <button class="option-btn" onclick="check(this,'wrong','q19')">Men 25 ta kitob o'qidim</button>
+          </div>
+          <div class="feedback" id="fb-q19"></div>
+        </div>
+      </div>
+      <button class="done-btn" id="done-2-5" onclick="markDone('2-5')">✅ Darsni tugatdim!</button>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK 3 & 4 placeholder -->
+<div class="lessons" id="week3" style="display:none">
+  <div class="week-title">3-hafta</div>
+  <div class="week-topic">📌 Mavzu: Asosiy grammatika</div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;color:var(--muted)">
+    <div style="font-size:32px;margin-bottom:12px">🚧</div>
+    <div style="font-weight:700;color:var(--text);margin-bottom:6px">Tez kunda!</div>
+    <div style="font-size:13px">3-hafta darslari tayyorlanmoqda</div>
+  </div>
+</div>
+
+<div class="lessons" id="week4" style="display:none">
+  <div class="week-title">4-hafta</div>
+  <div class="week-topic">📌 Mavzu: Birinchi oy yakuni</div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;color:var(--muted)">
+    <div style="font-size:32px;margin-bottom:12px">🚧</div>
+    <div style="font-weight:700;color:var(--text);margin-bottom:6px">Tez kunda!</div>
+    <div style="font-size:13px">4-hafta darslari tayyorlanmoqda</div>
+  </div>
+</div>
+
+<!-- CLAUDE SHARE BTN -->
+<button class="claude-share" onclick="showModal()">🤖 Claudega yuborish</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="hideModal(event)">
+  <div class="modal">
+    <h3>🤖 Claude ga yuborish</h3>
+    <p>Bu matnni ko'chirib Claude ga yuboring — u qayerda ekanligingizni biladi!</p>
+    <div class="copy-box" id="copyText"></div>
+    <button class="copy-btn" onclick="copyText()">📋 Nusxa olish</button>
+    <button class="close-btn" onclick="document.getElementById('modal').classList.remove('show')">Yopish</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 10; // 2 hafta * 5 kun (hozircha)
+let completed = {};
+
+try {
+  const s = localStorage.getItem('ielts-lessons');
+  if (s) completed = JSON.parse(s);
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem('ielts-lessons', JSON.stringify(completed)); } catch(e) {}
+}
+
+function updateProgress() {
+  const done = Object.values(completed).filter(Boolean).length;
+  const pct = Math.round((done / TOTAL) * 100);
+  document.getElementById('mainBar').style.width = pct + '%';
+  document.getElementById('pctText').textContent = pct + '%';
+  document.getElementById('navProgress').textContent = done + '/' + TOTAL;
+}
+
+function toggleLesson(id) {
+  const body = document.getElementById('body-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  const isOpen = body.classList.contains('open');
+  // close all
+  document.querySelectorAll('.lesson-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.lesson-arrow').forEach(a => { a.classList.remove('open'); a.textContent = '▼'; });
+  if (!isOpen) {
+    body.classList.add('open');
+    arrow.classList.add('open');
+    arrow.textContent = '▲';
+  }
+}
+
+function check(btn, result, qid) {
+  const box = btn.closest('.exercise-box');
+  box.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('fb-' + qid);
+  if (result === 'correct') {
+    btn.classList.add('correct');
+    fb.textContent = '✅ To\'g\'ri!';
+    fb.className = 'feedback show ok';
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = '❌ Xato! Qaytadan urinib ko\'ring.';
+    fb.className = 'feedback show no';
+    setTimeout(() => {
+      box.querySelectorAll('.option-btn').forEach(b => { b.disabled = false; b.classList.remove('wrong','correct'); });
+      fb.className = 'feedback';
+    }, 1500);
+  }
+}
+
+function markDone(id) {
+  completed[id] = true;
+  save();
+  const card = document.getElementById('card-' + id);
+  const num = document.getElementById('num-' + id);
+  const btn = document.getElementById('done-' + id);
+  card.classList.add('done');
+  num.textContent = '✓';
+  btn.textContent = '🎉 Bajarildi!';
+  btn.classList.add('completed');
+  updateProgress();
+}
+
+function showWeek(n, tab) {
+  document.querySelectorAll('.lessons').forEach(w => w.style.display = 'none');
+  document.getElementById('week' + n).style.display = 'block';
+  document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+}
+
+function showModal() {
+  const done = Object.values(completed).filter(Boolean).length;
+  const keys = Object.keys(completed).filter(k => completed[k]);
+  let lastLesson = 'Hali boshlanmagan';
+  if (keys.length > 0) {
+    const last = keys[keys.length - 1];
+    const [w, d] = last.split('-');
+    lastLesson = `${w}-hafta, ${d}-kun`;
+  }
+  const text = `📊 IELTS O'rganish Progress:
+✅ Bajarilgan darslar: ${done}/${TOTAL}
+📍 Oxirgi dars: ${lastLesson}
+📅 Sana: ${new Date().toLocaleDateString('uz')}
+
+Iltimos, shu yerdan davom ettiraylik!`;
+  document.getElementById('copyText').textContent = text;
+  document.getElementById('modal').classList.add('show');
+}
+
+function hideModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('show');
+  }
+}
+
+function copyText() {
+  const text = document.getElementById('copyText').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ Nusxa olindi!';
+    setTimeout(() => btn.textContent = '📋 Nusxa olish', 2000);
+  });
+}
+
+// Init
+function init() {
+  Object.keys(completed).forEach(id => {
+    if (completed[id]) {
+      const card = document.getElementById('card-' + id);
+      const num = document.getElementById('num-' + id);
+      const btn = document.getElementById('done-' + id);
+      if (card) card.classList.add('done');
+      if (num) num.textContent = '✓';
+      if (btn) { btn.textContent = '🎉 Bajarildi!'; btn.classList.add('completed'); }
+    }
+  });
+  updateProgress();
+}
+
+init();
+</script>
+</body>
+</html>
